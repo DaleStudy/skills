@@ -66,8 +66,6 @@ jobs:
     environment:
       name: production
       url: https://example.dalestudy.com
-    env:
-      CF_SEND_TELEMETRY: "false"
     steps:
       - uses: actions/checkout@v{N}
         with:
@@ -148,8 +146,6 @@ jobs:
     environment:
       name: preview
       url: ${{ steps.preview.outputs.url }}
-    env:
-      CF_SEND_TELEMETRY: "false"
     steps:
       - uses: actions/checkout@v{N}
         with:
