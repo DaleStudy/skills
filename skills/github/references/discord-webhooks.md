@@ -28,12 +28,16 @@ DaleStudy 저장소의 GitHub 활동은 저장소 웹훅으로 Discord 채널에
 웹훅 주소에는 토큰이 들어 있어 주소를 가진 누구나 그 채널에 글을 쓸 수 있다. 주소는 셸 변수에만 담고 출력하거나 파일, 커밋, 대화에 남기지 않는다.
 
 ```bash
-# 1. 같은 채널로 보내는 저장소에서 주소를 가져온다 (끝에 /github가 붙어 있다)
-url=$(gh api repos/DaleStudy/<기존 저장소>/hooks \
-  --jq '.[] | select(.config.url | test("discord")) | .config.url')
+# 1. 같은 채널로 보내는 저장소의 Discord 웹훅마다 어느 채널로 가는지 확인한다
+#    (웹훅 정보는 인증 없이 조회되고 토큰은 출력하지 않는다)
+gh api repos/DaleStudy/<기존 저장소>/hooks \
+  --jq '.[] | select(.config.url | test("discord")) | "\(.id) \(.config.url)"' |
+  while read -r id url; do
+    echo "$id $(curl -s "${url%/github}" | jq -c '{name, channel_id}')"
+  done
 
-# 2. 주소가 어느 채널로 가는지 확인한다 (인증 없이 조회되고 토큰은 출력하지 않는다)
-curl -s "${url%/github}" | jq '{name, channel_id}'
+# 2. 보낼 채널의 훅 ID로 주소 하나만 가져온다 (끝에 /github가 붙어 있다)
+url=$(gh api repos/DaleStudy/<기존 저장소>/hooks/<훅 ID> --jq .config.url)
 
 # 3. 새 저장소에 웹훅을 만든다
 jq -n --arg url "$url" '{
@@ -46,5 +50,3 @@ jq -n --arg url "$url" '{
 # 4. 생성 직후 GitHub이 보낸 ping이 204로 성공했는지 확인한다
 gh api repos/DaleStudy/<새 저장소>/hooks/<id> --jq .last_response
 ```
-
-기존 저장소에 Discord 웹훅이 여러 개면 2번에서 채널을 확인해 맞는 주소 하나만 쓴다.
