@@ -156,8 +156,9 @@ gh pr merge <PR번호> --squash --delete-branch  # 또는 --merge, --rebase
 # 7. 로컬 main 업데이트
 git switch main
 git pull origin main
-# GitHub UI에서 squash 병합했다면 로컬 브랜치는 -D로 지운다 (squash 병합은 -d로 지워지지 않음)
-git branch -D feature/dark-mode
+# 6단계에서 --delete-branch를 썼다면 로컬 브랜치는 이미 지워졌다.
+# GitHub UI에서 squash 병합했다면 -d로는 지워지지 않으니, 병합을 확인한 뒤에만 -D로 지운다.
+# git branch -D feature/dark-mode
 ```
 
 ### PR 병합 전략
