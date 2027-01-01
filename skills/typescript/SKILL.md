@@ -5,12 +5,12 @@ license: MIT
 compatibility: Requires TypeScript compiler (tsc)
 metadata:
   author: DaleStudy
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # TypeScript
 
-TypeScript 핸드북 기반 타입 정의 및 베스트 프랙티스. 기본 문법·타입 조작·유틸리티 타입 상세는 [references/](references/) 및 [Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) 참고.
+TypeScript 핸드북 기반 타입 정의 및 베스트 프랙티스. 기본 문법·타입 조작·유틸리티 타입 상세는 [Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)을, 설정과 타입 템플릿은 [assets/](assets/)를 참고.
 
 ## 기본 원칙
 
@@ -78,12 +78,13 @@ function process(data: unknown): number {
 - 타입 안정성을 해치지 않는 선에서만 옵션을 조정
 - 앱/서버/라이브러리는 설정 파일을 분리
 - 타입 에러 회피 목적의 옵션 완화 금지
+- TypeScript 6부터 `types` 기본값이 `[]`다. `node_modules/@types`를 자동으로 읽지 않으므로 `"types": ["node"]`, `["vite/client"]`처럼 필요한 전역 타입을 명시한다
 
 > 템플릿:
 >
-> - `assets/tsconfig.nextjs.ts`
-> - `assets/tsconfig.node.ts`
-> - `assets/tsconfig.react.ts`
+> - `assets/tsconfig.nextjs.json`
+> - `assets/tsconfig.node.json`
+> - `assets/tsconfig.react.json`
 
 ## 이벤트 타입
 

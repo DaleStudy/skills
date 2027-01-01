@@ -112,13 +112,15 @@ npx skills add dalestudy/skills --skill bun
 
 ## Current Skills
 
-- **bun**: Node.js 대신 Bun 런타임 사용
-- **cloudflare**: Cloudflare 사용 규칙 (Workers 배포, 시크릿 관리)
+- **bun**: Node.js 대신 Bun 런타임 사용, lockfile과 공급망 보안
+- **cloudflare**: Cloudflare 사용 규칙 (cf CLI, Workers 배포, 시크릿 관리)
 - **git**: Git 버전 관리 모범 관례 및 워크플로우
-- **github-actions**: GitHub Actions 워크플로우 작성 및 보안
-- **mcp**: MCP(Model Context Protocol) 서버 생성·구현
+- **github**: GitHub 이슈·PR 조직 규칙과 gh CLI 사용 가이드
+- **github-actions**: GitHub Actions 워크플로우 작성 및 보안 (워크플로 lockfile)
+- **mcp**: MCP(Model Context Protocol) 서버 원인 분석·스펙 검증
+- **react**: React 성능 최적화 및 베스트 프랙티스
 - **skill-creator**: 새 스킬 생성 가이드
-- **storybook**: Storybook CSF 3.0 스토리 작성
+- **storybook**: Storybook CSF 4 스토리 작성
 - **testing**: React Testing Library 및 Vitest 테스팅 모범 관례
 - **typescript**: TypeScript 타입 정의 및 모범 관례
 

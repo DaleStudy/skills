@@ -3,7 +3,7 @@
  *
  * DOM/React 이벤트는 내장 타입 사용:
  * - DOM: MouseEvent, KeyboardEvent, FocusEvent, Event 등 (lib: ["DOM"])
- * - React: import type { MouseEvent, ChangeEvent, FormEvent } from "react"
+ * - React: import type { MouseEvent, ChangeEvent, SubmitEvent } from "react" (FormEvent는 폐기됨)
  *
  * 이 파일에는 프로젝트 전용 커스텀 이벤트 패턴만 정의.
  */

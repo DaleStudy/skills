@@ -11,12 +11,12 @@ tags: rendering, activity, visibility, state-preservation, offscreen
 
 ---
 
-### React `<Activity>` (실험적)
+### React `<Activity>` (권장)
 
-> React의 실험적 API. 안정화 전까지 변경 가능.
+React 19.2부터 정식 API다.
 
 ```tsx
-import { unstable_Activity as Activity } from "react";
+import { Activity } from "react";
 
 function Tabs({ activeTab }: { activeTab: string }) {
   return (
@@ -35,13 +35,13 @@ function Tabs({ activeTab }: { activeTab: string }) {
 `hidden` 모드:
 - DOM은 유지되지만 `display: none` 처럼 보이지 않음
 - 내부 상태 (useState, useRef, 스크롤 위치 등) 보존
-- Effect cleanup 실행되지 않음
+- Effect는 정리(cleanup)되고, 다시 `visible`이 되면 새로 실행된다. 숨겨진 동안 구독이나 타이머가 돌지 않는다
 
 ---
 
-### CSS 기반 대안 (안정적)
+### CSS 기반 대안
 
-`Activity`가 실험적이므로 CSS로 동일 효과 달성.
+`Activity`를 쓸 수 없는 환경(React 19.2 미만 등)에서는 CSS로 비슷한 효과를 낸다. 단, Effect는 숨겨져도 계속 실행된다.
 
 **`display: none` 패턴:**
 
@@ -98,6 +98,6 @@ function Tabs({ activeTab }: { activeTab: string }) {
 | `{isOpen && <Comp />}` | ❌ | ❌ | 가벼운 컴포넌트, 상태 불필요 |
 | `display: none` | ✅ | ✅ | 상태 보존 필요, 간단한 토글 |
 | `content-visibility` | ✅ | ✅ | 무거운 컴포넌트, 렌더링 비용 절감 |
-| `<Activity>` | ✅ | ✅ | React 실험적 API 사용 가능 시 |
+| `<Activity>` | ✅ | ✅ | React 19.2 이상 (기본 선택) |
 
 > 원본: [vercel-react-best-practices: rendering-activity](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/rules/rendering-activity.md)

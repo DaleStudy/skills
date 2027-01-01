@@ -4,7 +4,7 @@ description: "React Testing Library 및 Vitest 기반 테스팅 모범 관례. �
 license: MIT
 metadata:
   author: DaleStudy
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Testing Library

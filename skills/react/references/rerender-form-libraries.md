@@ -17,7 +17,7 @@ function SignupForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     submit({ name, email, password });
   }
@@ -46,7 +46,7 @@ import { z } from "zod";
 
 const schema = z.object({
   name: z.string().min(1, "이름을 입력하세요"),
-  email: z.string().email("올바른 이메일을 입력하세요"),
+  email: z.email("올바른 이메일을 입력하세요"),
   password: z.string().min(8, "8자 이상 입력하세요"),
 });
 
@@ -138,7 +138,7 @@ function SignupForm() {
 
 ---
 
-### React Router v7: Action
+### React Router: Action
 
 라우트 `action`에서 폼 처리. 컴포넌트에 상태 없음.
 
@@ -150,7 +150,7 @@ import { z } from "zod";
 
 const schema = z.object({
   name: z.string().min(1),
-  email: z.string().email(),
+  email: z.email(),
   password: z.string().min(8),
 });
 
@@ -159,7 +159,7 @@ export async function action({ request }: Route.ActionArgs) {
   const result = schema.safeParse(Object.fromEntries(formData));
 
   if (!result.success) {
-    return { errors: result.error.flatten().fieldErrors };
+    return { errors: z.flattenError(result.error).fieldErrors };
   }
 
   await createUser(result.data);
@@ -199,7 +199,7 @@ import { z } from "zod";
 
 const schema = z.object({
   name: z.string().min(1),
-  email: z.string().email(),
+  email: z.email(),
   password: z.string().min(8),
 });
 
@@ -232,7 +232,7 @@ function SignupForm() {
 }
 ```
 
-> JS 비활성화 시에도 서버 검증으로 폼 동작. React Router v7의 action과도 통합 가능.
+> JS 비활성화 시에도 서버 검증으로 폼 동작. React Router의 action과도 통합 가능.
 
 ---
 
@@ -312,7 +312,7 @@ function useId() {
 |------|------|
 | 범용, 생태계 넓음 | React Hook Form |
 | 프레임워크 비종속, 타입 안전 | TanStack Form |
-| React Router v7 사용 | Route action + `Form` |
+| React Router 사용 | Route action + `Form` |
 | 서버 검증, 점진적 향상 | Conform |
 | 단순 폼 (2-3개 필드) | 네이티브 FormData |
 

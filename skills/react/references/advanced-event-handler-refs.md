@@ -11,9 +11,9 @@ Effect에서 사용하는 콜백이 변경될 때 재구독을 방지. ref에 �
 
 ---
 
-### useEffectEvent (React 실험적 API)
+### useEffectEvent (React 19.2+)
 
-> 안정화되면 이 패턴이 표준. 현재 실험적 API.
+> React 19.2부터 정식 API다. 이 패턴을 기본으로 쓴다.
 
 ```tsx
 import { useEffectEvent } from "react";
@@ -32,7 +32,7 @@ function useWindowEvent(event: string, handler: (e: Event) => void) {
 
 ---
 
-### useInsertionEffect 기반 폴리필 (현재 사용 가능)
+### useInsertionEffect 기반 폴리필 (React 19.2 미만)
 
 `useInsertionEffect`는 DOM 변경 전 동기 실행. ref 업데이트에 가장 안전한 타이밍.
 
@@ -119,7 +119,7 @@ function ChatRoom({ roomId, onMessage }: Props) {
 | 상황 | 패턴 |
 |------|------|
 | Effect 내에서 콜백 사용, 재구독 비용 큼 | ref 패턴 |
-| React 실험적 API 사용 가능 | `useEffectEvent` |
+| React 19.2 이상 (기본) | `useEffectEvent` |
 | 콜백이 변경되지 않거나 재구독 비용 낮음 | 의존성 배열에 포함 |
 
 > React Compiler 사용 시에도 ref 패턴은 유효. Compiler는 메모이제이션을 자동화하지만 Effect 재구독 자체를 방지하지는 않음.
