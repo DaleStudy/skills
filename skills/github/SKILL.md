@@ -2,10 +2,10 @@
 name: github
 description: "GitHub CLI(gh)를 활용한 GitHub 플랫폼 상호작용 가이드. 다음 상황에서 사용: (1) GitHub 이슈 생성, 조회, 수정 시, (2) Pull Request 생성, 리뷰, 병합 시, (3) GitHub 릴리스 생성 및 관리 시, (4) 레이블, 마일스톤 등 프로젝트 관리 시, (5) GitHub Actions 워크플로우 실행 및 결과 조회 시, (6) 저장소에 Discord 알림 웹훅을 연결하거나 바꿀 때, (7) 'gh', 'issue', 'pull request', 'PR', 'release', 'label', 'workflow', 'run', 'webhook', '웹훅' 키워드가 포함된 작업 시"
 license: MIT
-compatibility: Requires GitHub CLI (gh)
+compatibility: Requires GitHub CLI (gh); Discord 웹훅 절차에는 curl, jq도 필요
 metadata:
   author: DaleStudy
-  version: "1.1.0"
+  version: "1.1.1"
 allowed-tools: Bash(gh issue:*) Bash(gh pr:*) Bash(gh release:*) Bash(gh label:*) Bash(gh repo:*) Bash(gh search:*) Bash(gh run:*) Bash(gh workflow:*)
 ---
 
@@ -15,7 +15,7 @@ allowed-tools: Bash(gh issue:*) Bash(gh pr:*) Bash(gh release:*) Bash(gh label:*
 
 ## 주의 사항 (Anti-patterns)
 
-### 1. `gh api` 사용 금지
+### 1. `gh api`는 원칙적으로 사용 금지
 
 ```bash
 # ❌ gh api - 임의의 REST/GraphQL 엔드포인트 호출 가능 (권한 제어 불가)
@@ -30,7 +30,7 @@ gh release list
 
 `gh api`는 모든 GitHub API 엔드포인트에 접근할 수 있어 `allowed-tools`로 특정 동작만 허용하는 것이 불가능하다. `gh issue`, `gh pr` 등 구체적 서브커맨드를 사용하면 `Bash(gh issue:*)` 형태로 세밀한 권한 제어가 가능하다.
 
-예외: 저장소 웹훅처럼 대응하는 서브커맨드가 없는 저장소 설정만 `gh api`로 다룬다. 변경은 Write 작업이므로 사용자 확인을 받은 뒤 실행한다.
+예외: 저장소 웹훅처럼 대응하는 서브커맨드가 없는 저장소 설정만 `gh api`로 다룬다. `allowed-tools`에 `gh api`를 넣지 않았으므로 실행할 때마다 권한 확인이 뜬다. 변경은 Write 작업이므로 사용자 확인을 받은 뒤 실행한다.
 
 ### 2. Write 작업 무단 수행 금지
 
