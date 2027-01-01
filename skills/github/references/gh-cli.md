@@ -128,6 +128,10 @@ gh issue list --state closed
 gh issue list --label bug --assignee @me --state open
 ```
 
+### 보드 등록
+
+`gh project` 명령은 아직 `allowed-tools`에 넣지 않았다. 이슈를 운영 보드에 추가해야 할 때 `gh api`로 대신하지 말고, 건너뛴 뒤 사용자에게 알린다.
+
 ## Pull Request
 
 ### PR 생성
@@ -211,8 +215,8 @@ gh release create v1.0.0 --draft --generate-notes
 ### 릴리스 조회
 
 ```bash
-# 최신 릴리스 확인
-gh release view --repo {owner}/{repo}
+# 최신 릴리스 확인 (태그를 생략하면 최신 릴리스)
+gh release view
 
 # 릴리스 목록
 gh release list

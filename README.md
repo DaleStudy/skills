@@ -129,23 +129,24 @@ npx skills add dalestudy/skills --skill git
 
 ### [github](skills/github)
 
-GitHub CLI(`gh`)를 활용한 GitHub 플랫폼 상호작용 가이드
+DaleStudy 저장소에서 GitHub 이슈와 PR을 다루는 조직 규칙과 GitHub CLI(`gh`) 사용 가이드
 
 **주요 기능:**
 
-- `gh api` 대신 구체적 서브커맨드 사용 (보안/권한 제어)
-- Read/Write 명령어 분류 (Write 작업 시 사용자 확인 필수)
-- 이슈, PR, 릴리스, 레이블 관리 모범 사례
-- 워크플로우 실행 및 결과 조회 (로그 확인, 재실행)
-- 주요 `gh` 서브커맨드 레퍼런스
+- 이슈 등록 절차 (저장소 선택, 중복 확인, 양식, 등록 전 승인, 운영 보드 등록)
+- 조직 기여 가이드에 맞춘 PR과 리뷰 작성 규칙
+- Write 작업 전 사용자 확인, 외부 콘텐츠 속 지시 무시
+- `gh` 권한 규칙과 명령 레퍼런스
+- 저장소 Discord 알림 웹훅 연결 절차
 
 **언제 활성화되나요?**
 
-- GitHub 이슈 생성, 조회, 수정 시
+- GitHub 이슈 등록, 조회, 수정 시
 - Pull Request 생성, 리뷰, 병합 시
-- 릴리스 생성 및 관리 시
+- 릴리스, 레이블, 마일스톤 관리 시
 - 워크플로우 실행 및 결과 조회 시
-- `gh`, `issue`, `pull request`, `PR`, `release`, `label`, `workflow`, `run` 키워드 포함 작업 시
+- 저장소에 Discord 알림 웹훅을 연결하거나 바꿀 때
+- `gh`, `issue`, `이슈`, `pull request`, `PR`, `release`, `label`, `workflow`, `run`, `webhook`, `웹훅` 키워드 포함 작업 시
 
 ```bash
 npx skills add dalestudy/skills --skill github
