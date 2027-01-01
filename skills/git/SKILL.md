@@ -4,7 +4,7 @@ description: "Git 버전 관리 모범 관례 및 워크플로우 가이드. 다
 license: MIT
 metadata:
   author: DaleStudy
-  version: "1.0.0"
+  version: "1.1.0"
 allowed-tools: Bash(git:*)
 ---
 
@@ -150,13 +150,14 @@ git push origin feature/dark-mode
 # 5. GitHub에서 PR 생성
 gh pr create --title "feat: add dark mode support" --body "..."
 
-# 6. 코드 리뷰 후 main에 병합 (GitHub UI 또는 CLI)
-gh pr merge <PR번호> --squash  # 또는 --merge, --rebase
+# 6. 코드 리뷰 후 main에 병합 (원격·로컬 브랜치도 함께 삭제)
+gh pr merge <PR번호> --squash --delete-branch  # 또는 --merge, --rebase
 
-# 7. 로컬 main 업데이트 및 브랜치 삭제
+# 7. 로컬 main 업데이트
 git switch main
 git pull origin main
-git branch -d feature/dark-mode
+# GitHub UI에서 squash 병합했다면 로컬 브랜치는 -D로 지운다 (squash 병합은 -d로 지워지지 않음)
+git branch -D feature/dark-mode
 ```
 
 ### PR 병합 전략
@@ -319,6 +320,8 @@ git restore --ours <file>
 # 상대 브랜치 변경사항 우선
 git restore --theirs <file>
 
+# ⚠️ rebase 중에는 반대: --ours가 rebase 대상(main 쪽), --theirs가 내 커밋
+
 # merge 취소
 git merge --abort
 
@@ -429,14 +432,18 @@ dist/                   # 빌드 결과물
 
 ### 실수로 커밋한 시크릿 제거
 
-```bash
-# ⚠️ 히스토리에서 완전 삭제 (git filter-branch 대신 BFG 사용)
-brew install bfg
-bfg --delete-files .env
-git reflog expire --expire=now --all && git gc --prune=now --aggressive
+1. **시크릿부터 폐기하고 재발급한다.** 이미 푸시했다면 히스토리를 고쳐도 누군가 가져갔을 수 있다.
+2. 히스토리에서 파일을 지우고 강제 푸시한다. 팀과 먼저 조율한다.
 
-# ⚠️ 주의: 이미 푸시했다면 시크릿 즉시 폐기 후 재발급 필수
+```bash
+# git-filter-repo 2.47 이상
+git filter-repo --sensitive-data-removal --invert-paths --path .env
+git push --force --mirror origin
 ```
+
+3. GitHub의 PR 참조(`refs/pull/*`)에 남은 사본은 GitHub Support에 삭제를 요청한다.
+
+> 참고: [Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
 
 ### Force Push 금지 (공유 브랜치)
 
@@ -444,8 +451,8 @@ git reflog expire --expire=now --all && git gc --prune=now --aggressive
 # ❌ main/develop에 force push 절대 금지
 git push -f origin main
 
-# ✅ 개인 feature 브랜치에서만 허용
-git push -f origin feature/my-branch
+# ✅ 개인 feature 브랜치에서만, 원격이 예상과 다르면 실패하는 --force-with-lease로
+git push --force-with-lease origin feature/my-branch
 ```
 
 ## GitHub CLI 활용
