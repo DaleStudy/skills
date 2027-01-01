@@ -119,23 +119,24 @@ npx skills add dalestudy/skills --skill git
 
 ### [mcp](skills/mcp)
 
-MCP(Model Context Protocol) 서버 생성·구현 가이드
+MCP(Model Context Protocol) 서버 연결 문제의 원인 분석과 최신 스펙(2026-07-28) 기준 구현 검증 (서버 신규 생성은 범위 밖)
 
 **주요 기능:**
 
-- Tools/Resources/Prompts 정의·등록
-- TypeScript·Python 등 SDK로 프로젝트 셋업
-- inputSchema(JSON Schema) 및 핸들러 구현
-- stdio/SSE/HTTP 트랜스포트 설정
+- 최소 재현 시나리오로 실패 지점 분류 (transport, tools, resources, prompts)
+- 구현과 최신 스펙 1:1 대조 (`server/discover`, 요청별 `_meta` 버전 협상, `resultType` 등)
+- SDK 세대 확인 (v1 `@modelcontextprotocol/sdk`는 구 스펙, v2 `@modelcontextprotocol/server`·`client`는 2026-07-28)
+- stdio·Streamable HTTP 트랜스포트 점검 (HTTP+SSE는 deprecated)
 - STDIO 서버 시 로깅 규칙 (stdout 금지)
-- MCP Inspector로 테스트
+- MCP Inspector로 수정 전/후 검증
 
 **언제 활성화되나요?**
 
-- 새 MCP 서버 프로젝트를 만들 때
-- Tools·Resources·Prompts 구현·수정 시
-- 트랜스포트·클라이언트 설정 시
-- `mcp`, MCP 서버, `@modelcontextprotocol/sdk` 등 키워드 포함 작업 시
+- `tools/list`, `tools/call` 오류를 분석할 때
+- stdio·Streamable HTTP 연결 문제가 있을 때
+- Resources·Prompts 노출·라우팅 문제가 있을 때
+- 구현이 최신 스펙을 따르는지 검증하거나 Inspector로 재현 테스트할 때
+- `mcp`, MCP 서버, `server/discover`, `resultType`, `@modelcontextprotocol/server`, `@modelcontextprotocol/sdk` 등 키워드 포함 작업 시
 
 ```bash
 npx skills add dalestudy/skills --skill mcp
