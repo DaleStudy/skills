@@ -11,7 +11,7 @@ Effect 내에서 최신 값에 접근하되 의존성 배열에 추가하지 않
 
 ---
 
-### useEffectEvent (React 실험적 API)
+### useEffectEvent (React 19.2+)
 
 **Incorrect (onSearch 변경마다 타이머 재설정):**
 
@@ -42,11 +42,13 @@ function SearchInput({ onSearch }: { onSearch: (q: string) => void }) {
 }
 ```
 
+`useEffectEvent`가 반환한 함수는 렌더마다 바뀐다. Effect 안에서만 호출하고, 의존성 배열에 넣거나 다른 컴포넌트·Hook에 넘기지 않는다.
+
 ---
 
-### useInsertionEffect 기반 폴리필 (현재 사용 가능)
+### useInsertionEffect 기반 폴리필 (React 19.2 미만)
 
-`useEffectEvent`가 실험적이므로 `useInsertionEffect` 기반으로 직접 구현. DOM 변경 전 동기 실행되어 ref 업데이트 타이밍이 가장 안전.
+`useEffectEvent`를 쓸 수 없는 React 19.2 미만에서는 `useInsertionEffect` 기반으로 직접 구현. DOM 변경 전 동기 실행되어 ref 업데이트 타이밍이 가장 안전.
 
 ```tsx
 function useEffectEvent<T extends (...args: any[]) => any>(fn: T): T {
@@ -116,7 +118,7 @@ function usePolling(url: string, interval: number, onData: (data: unknown) => vo
 | 패턴 | 재실행 | Stale closure | 안정성 |
 |------|--------|--------------|--------|
 | 의존성에 포함 | 콜백 변경마다 | ✅ 없음 | 안정적 |
-| `useEffectEvent` | 명시적 의존성만 | ✅ 없음 | 실험적 |
+| `useEffectEvent` | 명시적 의존성만 | ✅ 없음 | 안정적 (19.2+) |
 | `useLatest` (ref) | 명시적 의존성만 | ✅ 없음 | 안정적 |
 | 의존성 생략 | 초기 1회 | ❌ 발생 | ❌ 버그 |
 

@@ -4,7 +4,7 @@ description: "React 성능 최적화 및 베스트 프랙티스 스킬. Vercel E
 license: MIT
 metadata:
   author: DaleStudy
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # React

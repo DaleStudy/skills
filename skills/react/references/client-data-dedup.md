@@ -135,7 +135,7 @@ function UpdateButton() {
 
 ---
 
-### React Router v7: clientLoader
+### React Router: clientLoader
 
 라우트 레벨에서 데이터 페칭. 컴포넌트에 `useState`/`useEffect` 없이 loader가 데이터 제공.
 
@@ -163,9 +163,30 @@ export default function UsersPage({ loaderData }: Route.ComponentProps) {
 
 **TanStack Query와 결합 (캐싱 + 중복 제거):**
 
+React Router v8의 loader `context`는 `RouterContextProvider`다. `createContext`로 만든 키에 QueryClient를 넣고 `context.get()`으로 꺼낸다.
+
+```tsx
+// app/query-client.ts
+import { createContext } from "react-router";
+import { QueryClient } from "@tanstack/react-query";
+
+export const queryClient = new QueryClient();
+export const queryClientContext = createContext<QueryClient>();
+
+// app/entry.client.tsx
+<HydratedRouter
+  getContext={() => {
+    const context = new RouterContextProvider();
+    context.set(queryClientContext, queryClient);
+    return context;
+  }}
+/>
+```
+
 ```tsx
 import type { Route } from "./+types/users";
 import { useQuery } from "@tanstack/react-query";
+import { queryClientContext } from "../query-client";
 
 const usersQueryOptions = {
   queryKey: ["users"],
@@ -174,7 +195,7 @@ const usersQueryOptions = {
 
 export async function clientLoader({ context }: Route.ClientLoaderArgs) {
   // loader에서 프리페칭 → 컴포넌트 즉시 렌더링
-  await context.queryClient.ensureQueryData(usersQueryOptions);
+  await context.get(queryClientContext).ensureQueryData(usersQueryOptions);
   return null;
 }
 

@@ -21,7 +21,7 @@ function ProductList() {
 
 ---
 
-### React Router v7
+### React Router
 
 ```tsx
 import { useSearchParams } from "react-router";

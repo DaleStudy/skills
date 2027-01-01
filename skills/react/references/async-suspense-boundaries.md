@@ -134,7 +134,7 @@ function Dashboard() {
 
 ---
 
-### React Router v7 (`loader` + `Await`)
+### React Router (`loader` + `Await`)
 
 loader에서 critical 데이터는 `await`, non-critical 데이터는 promise 그대로 반환. `Await` + `Suspense`로 스트리밍.
 
