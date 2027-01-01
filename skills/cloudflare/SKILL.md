@@ -19,7 +19,15 @@ Cloudflare 작업에는 `cf` CLI를 쓴다. `cf`는 아직 베타라 명령과 �
 - **`cf`는 Node.js로 실행된다.** Node.js 22.18 이상이 필요하고, Bun 런타임으로 실행하면 `cloudflare.config.ts`를 읽지 못한다. `bunx cf`와 `bun run` 스크립트는 `cf`의 Node shebang을 따라 Node로 실행하므로 그대로 쓰되, `--bun`은 붙이지 않는다. `npx cf`는 `package.json`의 `devEngines`가 Bun을 강제하면 거부되므로 `bunx cf`를 쓴다. GitHub Actions 러너에는 Node가 기본 설치되어 있어(`ubuntu-latest`는 24.x) `setup-node`를 추가하지 않는다.
 - **Vite 플러그인 2.0은 `.cloudflare/output`에 빌드한다.** `@cloudflare/vite-plugin` 2.0은 `cloudflare.config.ts`를 읽고, 빌드 결과를 `dist/`가 아니라 `.cloudflare/output`에 Build Output 형식으로 쓴다. 정적 에셋은 `.cloudflare/output/v1/workers/default/assets`에 있으니 빌드 산출물을 읽는 테스트의 경로를 바꾸고, `.cloudflare/`는 `.gitignore`에 넣는다.
 - **버전을 고정한다.** `cf`를 개발 의존성(`bun add -d cf`)으로 설치해 기여자, 에이전트, CI가 같은 버전을 쓴다.
-- **`cf`가 아직 지원하지 않는 작업만 Wrangler로 한다.** 실시간 로그처럼 `cf`에 없는 명령은 프로젝트에 Wrangler를 추가하지 말고 `npx wrangler tail <Worker 이름>`처럼 실행한다. 지원 목록은 [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/)를 본다.
+- **`cf`가 아직 지원하지 않는 작업만 Wrangler로 한다.** 명령은 `cf cli search`로 먼저 찾는다. 예를 들어 실시간 로그는 `cf observability tail`이다. 정말 없으면 프로젝트에 Wrangler를 추가하지 말고 `bunx wrangler <명령>`처럼 실행한다. 지원 목록은 [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/)를 본다.
+
+### Wrangler와 다르게 동작하는 것
+
+- **D1 마이그레이션은 기본이 원격이다.** `wrangler d1 migrations apply`와 반대로, `cf d1 migrations apply <데이터베이스 ID>`는 `--local`이 없으면 운영 데이터베이스에 바로 적용한다. 로컬에서는 반드시 `--local`을 붙인다.
+- **로컬 상태 폴더가 바뀐다.** `.wrangler/state` 대신 `.cloudflare/state`를 쓰므로, 옮긴 직후에는 로컬 데이터베이스가 비어 있다. `--local`로 마이그레이션을 다시 적용한다.
+- **환경은 모드로 나눈다.** `cf`는 `CLOUDFLARE_ENV`를 읽지 않으니 명령마다 `--mode <이름>`을 붙인다. 모드끼리 설정을 물려받지 않으므로, 함수형 설정에서 모드마다 완전한 설정을 돌려준다.
+- **`cf migrate`는 스크립트를 바꾸지 않을 수 있다.** Wrangler 번들러로 옮기면 `package.json`의 `wrangler dev`, `wrangler deploy`를 직접 `cf dev`, `cf deploy`로 바꾼다. 그대로 두면 옛 설정 파일로 배포된다. `"type": "module"`이 없으면 추가한다. `cf migrate`는 Git 작업 트리가 깨끗해야 파일을 쓴다.
+- **Vite+ 프로젝트는 `vite` 별칭이 필요하다.** `vite-plus`가 의존성에 있으면 `cf build`가 `vp build`에 빌드를 넘기는데, `vite`가 Vite+ 코어 패키지(`@voidzero-dev/vite-plus-core`)의 별칭이 아니면 실패한다.
 
 ## Workers 배포와 시크릿
 
@@ -175,7 +183,10 @@ jobs:
 
 ```bash
 # ❌ Worker secret을 직접 넣기 - GitHub에 기록이 없어 다른 운영진은 값의 출처를 모른다
-npx wrangler secret put FOO_API_KEY
+bunx cf workers secrets update FOO_API_KEY --worker <Worker 이름>
+
+# ❌ 로컬 DB에 적용하려고 --local 없이 실행 - 운영 DB에 바로 적용된다
+bunx cf d1 migrations apply <데이터베이스 ID>
 
 # ❌ Wrangler 설정만 있는 저장소에서 바로 배포 - cf migrate로 먼저 옮긴다
 bunx cf deploy
