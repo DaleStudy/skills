@@ -5,7 +5,8 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   test: {
-    // Jest DOM matchers 사용
+    // describe, it, expect를 import 없이 전역으로 사용
+    // TypeScript에서는 tsconfig의 "types"에 "vitest/globals"를 추가한다
     globals: true,
 
     // jsdom 환경 (브라우저 시뮬레이션)
@@ -18,6 +19,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
+      // 지정하지 않으면 테스트가 불러온 파일만 리포트에 나온다
+      include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'node_modules/',
         'tests/',
