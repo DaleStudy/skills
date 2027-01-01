@@ -1,3 +1,4 @@
+[![Skills](https://skills.sh/b/dalestudy/skills)](https://skills.sh/dalestudy/skills)
 [![All Contributors](https://img.shields.io/github/all-contributors/DaleStudy/skills?color=ee8449&style=flat-square)](#contributors)
 
 # DaleStudy Skills
@@ -26,6 +27,22 @@ bunx skills add dalestudy/skills
 npx skills add dalestudy/skills --skill bun
 ```
 
+### 팀 프로젝트에 고정해서 설치
+
+프로젝트에 설치하면 `skills-lock.json`에 스킬마다 커밋과 파일 해시가 기록됩니다. 이 파일을 커밋해 두면 팀원과 CI가 같은 스킬을 설치하고, 설치된 파일이 바뀌면 알아챌 수 있습니다.
+
+```bash
+# 프로젝트에 설치하고 skills-lock.json을 커밋
+npx skills add dalestudy/skills --skill bun
+
+# 팀원과 CI는 기록된 커밋 그대로 설치 (CI에서는 해시가 다르면 실패)
+npx skills install
+
+# 업데이트와 로컬 변경 확인, 업데이트 적용
+npx skills check
+npx skills update
+```
+
 ## 스킬 목록
 
 ### [bun](skills/bun)
@@ -36,8 +53,8 @@ Node.js 대신 Bun 런타임 사용을 위한 가이드
 
 - npm/yarn → bun 명령어 매핑
 - 프로젝트 초기화 및 패키지 관리
-- GitHub Actions CI 설정
-- Node.js 마이그레이션 체크리스트
+- lockfile(`bun.lock`)과 CI의 `bun ci`
+- 공급망 보안 설정 (`trustedDependencies`, `bun audit`, `minimumReleaseAge`)
 
 **언제 활성화되나요?**
 
@@ -56,16 +73,17 @@ DaleStudy의 Cloudflare 사용 규칙
 
 **주요 기능:**
 
-- GitHub Actions(`wrangler-action`) 배포, Workers Builds 미사용
+- `cf` CLI와 `cloudflare.config.ts` 사용, Wrangler 프로젝트는 `cf migrate`로 전환
+- GitHub Actions에서 `cf deploy`로 배포, Workers Builds 미사용
 - GitHub secret을 원본으로 두고 `--secrets-file`로 주입
-- 공유 워크플로우로 PR 미리보기
-- `wrangler secret put` 같은 안티 패턴
+- `cf previews deploy`로 PR 미리보기
+- 트레일링 슬래시 없는 URL 형식
 
 **언제 활성화되나요?**
 
-- `wrangler.jsonc`, 배포 워크플로우 작업 시
+- `cloudflare.config.ts`, `wrangler.jsonc`, 배포 워크플로우 작업 시
 - Worker에 시크릿이나 환경 변수를 추가할 때
-- `wrangler`, `Workers`, `secret put`, `Workers Builds` 키워드 포함 작업 시
+- `cf`, `cf migrate`, `wrangler`, `Workers`, `Workers Builds` 키워드 포함 작업 시
 
 ```bash
 npx skills add dalestudy/skills --skill cloudflare
@@ -76,6 +94,26 @@ npx skills add dalestudy/skills --skill cloudflare
 ### [git](skills/git)
 
 Git 버전 관리 모범 관례 및 워크플로우 가이드
+
+**주요 기능:**
+
+- Conventional Commits 기반 커밋 메시지 작성
+- GitHub Flow 워크플로우 (브랜치 전략, PR 병합 전략)
+- Git 히스토리 관리 (rebase, squash, cherry-pick, amend)
+- Merge conflict 해결 가이드
+- Git 보안 모범 관례 (.gitignore, 시크릿 관리)
+
+**언제 활성화되나요?**
+
+- Git 커밋 메시지 작성 시
+- 브랜치 생성 및 관리 시
+- PR 생성 및 병합 시
+- Git 히스토리 정리 작업 시
+- `git`, `.git`, `commit`, `branch`, `merge`, `rebase` 키워드 포함 작업 시
+
+```bash
+npx skills add dalestudy/skills --skill git
+```
 
 ---
 
@@ -101,28 +139,6 @@ MCP(Model Context Protocol) 서버 생성·구현 가이드
 
 ```bash
 npx skills add dalestudy/skills --skill mcp
-```
-
----
-
-**주요 기능:**
-
-- Conventional Commits 기반 커밋 메시지 작성
-- GitHub Flow 워크플로우 (브랜치 전략, PR 병합 전략)
-- Git 히스토리 관리 (rebase, squash, cherry-pick, amend)
-- Merge conflict 해결 가이드
-- Git 보안 모범 관례 (.gitignore, 시크릿 관리)
-
-**언제 활성화되나요?**
-
-- Git 커밋 메시지 작성 시
-- 브랜치 생성 및 관리 시
-- PR 생성 및 병합 시
-- Git 히스토리 정리 작업 시
-- `git`, `.git`, `commit`, `branch`, `merge`, `rebase` 키워드 포함 작업 시
-
-```bash
-npx skills add dalestudy/skills --skill git
 ```
 
 ---
@@ -161,6 +177,7 @@ GitHub Actions 워크플로우 작성 시 보안과 최신 버전 관리
 **주요 기능:**
 
 - 최신 액션 버전 자동 확인 (`gh release view` 활용)
+- 워크플로 lockfile(`actions.lock`)로 액션 커밋 고정
 - 최소 권한 원칙 및 시크릿 관리
 - 입력값 인젝션 방지 패턴
 - `pull_request_target` 보안 가이드

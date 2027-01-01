@@ -280,7 +280,7 @@ gh run cancel {run-id}
 gh issue list [--state open|closed|all] [--label name] [--assignee handle]
 gh issue view {number} [--comments]
 gh issue create --title "제목" --body "본문" [--label name] [--assignee handle]
-gh issue close {number} [--reason completed|not_planned]
+gh issue close {number} [--reason completed|"not planned"|duplicate] [--duplicate-of {number}]
 gh issue reopen {number}
 gh issue edit {number} [--title "새 제목"] [--add-label name] [--remove-label name]
 gh issue comment {number} --body "코멘트"
@@ -353,5 +353,5 @@ gh workflow enable {name|id}
 
 ```bash
 gh search issues {query} [--repo owner/repo] [--state open|closed]
-gh search prs {query} [--repo owner/repo] [--state open|closed|merged]
+gh search prs {query} [--repo owner/repo] [--state open|closed] [--merged]
 ```

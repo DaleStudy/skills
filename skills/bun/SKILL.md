@@ -1,11 +1,11 @@
 ---
 name: bun
-description: "Node.js 대신 Bun 런타임 사용을 위한 스킬. 다음 상황에서 사용: (1) 새 JavaScript/TypeScript 프로젝트 생성 시, (2) package.json 또는 의존성 관련 작업 시, (3) 스크립트 실행 또는 개발 서버 시작 시, (4) Node.js 프로젝트를 Bun으로 전환 시, (5) 'bun', 'bunx', 'bun.lockb' 키워드가 포함된 작업 시"
+description: "Node.js 대신 Bun 런타임 사용을 위한 스킬. 다음 상황에서 사용: (1) 새 JavaScript/TypeScript 프로젝트 생성 시, (2) package.json 또는 의존성 관련 작업 시, (3) 스크립트 실행 또는 개발 서버 시작 시, (4) Node.js 프로젝트를 Bun으로 전환 시, (5) 의존성 공급망 보안 설정 시, (6) 'bun', 'bunx', 'bun.lock', 'bunfig.toml' 키워드가 포함된 작업 시"
 license: MIT
 compatibility: Requires bun CLI
 metadata:
   author: DaleStudy
-  version: "1.0.0"
+  version: "1.1.0"
 allowed-tools: Bash(bun:*) Bash(bunx:*)
 ---
 
@@ -51,7 +51,7 @@ bun create vite my-app
 ## 패키지 관리
 
 ```bash
-# 설치 (bun.lockb 생성)
+# 설치 (bun.lock 생성)
 bun install
 
 # 의존성 추가
@@ -62,7 +62,7 @@ bun add -d typescript @types/node  # devDependencies
 bun remove lodash
 ```
 
-> lockfile: `bun.lockb` (바이너리). `.gitignore`에 추가하지 않음.
+> lockfile: `bun.lock` (텍스트, Bun 1.2부터 기본). 반드시 커밋한다. 예전 바이너리 `bun.lockb`가 남아 있으면 `bun install --save-text-lockfile --frozen-lockfile --lockfile-only`로 바꾼 뒤 `bun.lockb`를 지운다.
 
 ## 스크립트 실행
 
@@ -109,10 +109,26 @@ bun run dev
 
 원격 스크립트나 검증되지 않은 파일은 직접 실행하지 않음.
 
+### 3. CI에서 lockfile을 바꾸지 않기
+
+CI와 배포에서는 `bun install` 대신 `bun ci`를 쓴다. `bun install --frozen-lockfile`과 같고, `package.json`과 `bun.lock`이 맞지 않으면 lockfile을 고쳐 쓰지 않고 실패한다. 리뷰하지 않은 의존성이 배포에 섞이는 것을 막는다.
+
+## 공급망 보안
+
+- **설치 스크립트:** 의존성의 `postinstall` 같은 라이프사이클 스크립트는 `package.json`의 `trustedDependencies`에 있는 패키지와 Bun 기본 허용 목록만 실행된다. 필요한 패키지만 `bun add --trust <pkg>`로 추가한다.
+- **취약점 점검:** `bun audit`으로 설치된 의존성의 알려진 취약점을 확인한다.
+- **새 버전 유예 (선택):** 막 공개된 악성 버전을 피하려면 `bunfig.toml`에서 일정 기간이 지난 버전만 설치하게 할 수 있다. 이미 `bun.lock`에 고정된 버전에는 적용되지 않는다.
+
+```toml
+# bunfig.toml
+[install]
+minimumReleaseAge = 259200 # 초 단위 (3일)
+```
+
 ## GitHub Actions
 
 ```yaml
 - uses: oven-sh/setup-bun@v{N} # 최신 버전 확인: gh api repos/oven-sh/setup-bun/releases/latest --jq '.tag_name'
-- run: bun install
+- run: bun ci
 - run: bun test
 ```
