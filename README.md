@@ -197,12 +197,12 @@ npx skills add dalestudy/skills --skill github-actions
 
 ### [storybook](skills/storybook)
 
-Storybook 스토리 작성 및 CSF 3.0 베스트 프랙티스
+Storybook 스토리 작성 및 CSF 4 베스트 프랙티스
 
 **주요 기능:**
 
-- CSF 3.0 형식과 타입 안전한 패턴
-- Args 기반 스토리 작성 및 재사용
+- CSF 4 형식(`definePreview` → `preview.meta` → `meta.story`)과 CSF 3에서의 마이그레이션
+- Args 기반 스토리 작성 및 재사용 (`fn()`으로 이벤트 핸들러 검증)
 - Decorators로 컨텍스트 제공 (Theme, Router, Provider 등)
 - Parameters와 ArgTypes 세밀한 제어
 
