@@ -19,6 +19,7 @@ Cloudflare 작업에는 `cf` CLI를 쓴다. `cf`는 아직 베타라 명령과 �
 - **`cf`는 Node.js로 실행된다.** Node.js 22.18 이상이 필요하고, Bun 런타임으로 실행하면 `cloudflare.config.ts`를 읽지 못한다. `bunx cf`와 `bun run` 스크립트는 `cf`의 Node shebang을 따라 Node로 실행하므로 그대로 쓰되, `--bun`은 붙이지 않는다. `npx cf`는 `package.json`의 `devEngines`가 Bun을 강제하면 거부되므로 `bunx cf`를 쓴다. GitHub Actions 러너에는 Node가 기본 설치되어 있어(`ubuntu-latest`는 24.x) `setup-node`를 추가하지 않는다.
 - **Vite 플러그인 2.0은 `.cloudflare/output`에 빌드한다.** `@cloudflare/vite-plugin` 2.0은 `cloudflare.config.ts`를 읽고, 빌드 결과를 `dist/`가 아니라 `.cloudflare/output`에 Build Output 형식으로 쓴다. 정적 에셋은 `.cloudflare/output/v1/workers/default/assets`에 있으니 빌드 산출물을 읽는 테스트의 경로를 바꾸고, `.cloudflare/`는 `.gitignore`에 넣는다.
 - **버전을 고정한다.** `cf`를 개발 의존성(`bun add -d cf`)으로 설치해 기여자, 에이전트, CI가 같은 버전을 쓴다.
+- **바인딩 타입은 `cf workers types`로 만든다.** D1, KV 같은 바인딩을 쓰는 Worker는 `typecheck` 스크립트에서 `cf workers types`를 먼저 실행해 `.cloudflare/types`에 `Env` 타입을 만든다. TypeScript는 점으로 시작하는 폴더를 와일드카드로 찾지 않으니 `tsconfig.json`의 `include`에 `.cloudflare/types`를 직접 넣는다.
 - **`cf`가 아직 지원하지 않는 작업만 Wrangler로 한다.** 명령은 `cf cli search`로 먼저 찾는다. 예를 들어 실시간 로그는 `cf observability tail`이다. 정말 없으면 프로젝트에 Wrangler를 추가하지 말고 `bunx wrangler <명령>`처럼 실행한다. 지원 목록은 [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/reference/)를 본다.
 
 ### Wrangler와 다르게 동작하는 것
