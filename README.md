@@ -1,3 +1,4 @@
+[![Skills](https://skills.sh/b/dalestudy/skills)](https://skills.sh/dalestudy/skills)
 [![All Contributors](https://img.shields.io/github/all-contributors/DaleStudy/skills?color=ee8449&style=flat-square)](#contributors)
 
 # DaleStudy Skills
