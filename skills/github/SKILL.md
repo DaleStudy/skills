@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires GitHub CLI (gh); Discord 웹훅 절차에는 curl, jq도 필요
 metadata:
   author: DaleStudy
-  version: "2.0.1"
+  version: "2.1.0"
 allowed-tools: Bash(gh issue:*) Bash(gh pr:*) Bash(gh release:*) Bash(gh label:*) Bash(gh repo:*) Bash(gh search:*) Bash(gh run:*) Bash(gh workflow:*)
 ---
 
@@ -35,7 +35,7 @@ DaleStudy 저장소에서 이슈와 PR을 다룰 때 따르는 조직 규칙이�
 ## Pull Request
 
 - 하나의 PR에는 하나의 목적만 담는다. 리팩터링과 기능 추가는 나눈다.
-- 변경 파일 10개, 400줄 이내를 권장한다. 커지면 나누는 것을 고려한다.
+- 변경 파일 10개, 500줄 이내를 권장한다. 커지면 나누는 것을 고려한다.
 - 작업 중이면 Draft PR로 연다.
 - 저장소에 PR 템플릿이 있으면 그 구조를 따른다.
 - 본문에는 무엇을 왜 바꿨는지 적는다. 어떻게 바꿨는지는 코드가 말해 준다.
