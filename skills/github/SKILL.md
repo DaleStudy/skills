@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires GitHub CLI (gh); Discord 웹훅 절차에는 curl, jq도 필요
 metadata:
   author: DaleStudy
-  version: "2.0.0"
+  version: "2.0.1"
 allowed-tools: Bash(gh issue:*) Bash(gh pr:*) Bash(gh release:*) Bash(gh label:*) Bash(gh repo:*) Bash(gh search:*) Bash(gh run:*) Bash(gh workflow:*)
 ---
 
